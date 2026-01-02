@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرجع الكامل لملاحظات الفيزياء (Legendary Edition)</title>
+    
+    <!-- إعدادات MathJax لعرض المعادلات الرياضية باحترافية -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        /* تنسيقات عامة */
+        :root {
+            --primary: #1a237e; /* أزرق داكن */
+            --secondary: #283593;
+            --accent: #ff6f00; /* برتقالي للملاحظات */
+            --bg-light: #f5f6fa;
+            --text-main: #2d3436;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { background-color: var(--bg-light); color: var(--text-main); line-height: 1.8; }
+        
+        /* التخطيط */
+        .app-container {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 100vh;
+        }
+
+        /* القائمة الجانبية */
+        .sidebar {
+            background: var(--primary);
+            color: white;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 { margin-bottom: 20px; font-size: 1.4rem; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; }
+        
+        .nav-btn {
+            display: block;
+            width: 100%;
+            padding: 12px 15px;
+            background: none;
+            border: none;
+            color: rgba(255,255,255,0.8);
+            text-align: right;
+            cursor: pointer;
+            transition: 0.3s;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            font-weight: bold;
+            border-right: 4px solid var(--accent);
+        }
+
+        /* المحتوى الرئيسي */
+        .main-content { padding: 30px; overflow-y: auto; }
+
+        .unit-header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border-right: 5px solid var(--primary);
+        }
+
+        .unit-header h1 { color: var(--primary); font-size: 2rem; }
+        .unit-header p { color: #666; margin-top: 5px; }
+
+        /* بطاقات الدروس */
+        .lesson-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.03);
+        }
+
+        .lesson-title {
+            color: var(--secondary);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .lesson-title::before {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin-left: 10px;
+        }
+
+        /* صناديق المحتوى */
+        .definition {
+            border-right: 3px solid #00cec9;
+            background: #e0fbfb;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 4px;
+        }
+
+        .law-box {
+            background: #fff3e0;
+            border: 1px solid #ffe0b2;
+            padding: 15px;
+            margin: 15px 0;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #e65100;
+        }
+
+        .handwritten-example {
+            background: #fff;
+            border: 2px dashed #3f51b5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .handwritten-example::before {
+            content: 'مثال من الملاحظات';
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: #3f51b5;
+            color: white;
+            padding: 2px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+        }
+
+        .correction-note {
+            font-size: 0.9rem;
+            color: #d63031;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* الاختبار */
+        .quiz-container { max-width: 800px; margin: 0 auto; }
+        .question-box { background: white; padding: 20px; margin-bottom: 15px; border-radius: 8px; border-bottom: 3px solid #eceff1; }
+        .options label { display: block; padding: 10px; margin: 5px 0; background: #fafafa; cursor: pointer; border-radius: 5px; transition: 0.2s; }
+        .options label:hover { background: #e3f2fd; }
+        .options input { margin-left: 10px; }
+        
+        .btn-submit {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            transition: 0.3s;
+        }
+        .btn-submit:hover { transform: scale(1.05); box-shadow: 0 5px 15px rgba(255,111,0,0.3); }
+
+        .result-panel {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            padding: 20px;
+            display: none;
+            background: #e8f5e9;
+            color: #2e7d32;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        /* المنهج */
+        .syllabus-list { list-style: none; padding: 0; }
+        .syllabus-list li {
+            background: white;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-right: 4px solid var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .syllabus-tag { background: #e3f2fd; color: #1565c0; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .app-container { grid-template-columns: 1fr; }
+            .sidebar { height: auto; position: static; padding: 10px; }
+            .nav-btn { display: inline-block; width: auto; margin: 2px; font-size: 0.9rem; }
+            .sidebar h2 { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- الشريط الجانبي -->
+    <aside class="sidebar">
+        <h2>فهرس الملاحظات</h2>
+        <button class="nav-btn active" onclick="showUnit(0)">0. المنهج (مقدمة)</button>
+        <button class="nav-btn" onclick="showUnit(1)">الوحدة 1: حالات المادة</button>
+        <button class="nav-btn" onclick="showUnit(2)">الوحدة 2: الاهتزازات</button>
+        <button class="nav-btn" onclick="showUnit(3)">الوحدة 3: الصوت</button>
+        <button class="nav-btn" onclick="showUnit(4)">الوحدة 4: الضوء</button>
+        <button class="nav-btn" onclick="showUnit(5)">الوحدة 5: المرايا</button>
+        <button class="nav-btn" onclick="showUnit(6)">الوحدة 6: العدسات</button>
+        <button class="nav-btn" style="color: #ffcc80" onclick="showUnit('quiz')">الاختبار (15 سؤال)</button>
+    </aside>
+
+    <!-- منطقة العرض الرئيسية -->
+    <main class="main-content" id="content-area">
+        <!-- سيتم حقن المحتوى هنا بواسطة JavaScript -->
+    </main>
+</div>
+
+<!-- كود JavaScript للبيانات والمنطق -->
+<script>
+    // قاعدة بيانات المحتوى (منقولة حرفياً من الملاحظات اليدوية)
+    const contentData = {
+        0: `
+            <div class="unit-header fade-in">
+                <h1>صفحة المنهج</h1>
+                <p>توزيع الوحدات والدروس كما وردت في الصفحة [1]</p>
+            </div>
+            <ul class="syllabus-list">
+                <li>
+                    <span><strong>الوحدة 1:</strong> حالات المادة</span>
+                    <span class="syllabus-tag">الدروس: 1، 2، 3، 4</span>
+                </li>
+                <li>
+                    <span><strong>الوحدة 2:</strong> الاهتزازة والموجات</span>
+                    <span class="syllabus-tag">الدروس: 1، 3، 4</span>
+                </li>
+                <li>
+                    <span><strong>الوحدة 3:</strong> الصوت</span>
+                    <span class="syllabus-tag">الدرس: 1</span>
+                </li>
+                <li>
+                    <span><strong>الوحدة 4:</strong> خصائص الصوت (صححت لاحقاً للضوء)</span>
+                    <span class="syllabus-tag">الدروس: 1، 2</span>
+                </li>
+                <li>
+                    <span><strong>الوحدة 5:</strong> المرايا (كلمة الانعكاس مشطوبة)</span>
+                    <span class="syllabus-tag">الدرس: 1</span>
+                </li>
+                <li>
+                    <span><strong>الوحدة 6:</strong> العدسات</span>
+                    <span class="syllabus-tag">الدروس: 1، 2</span>
+                </li>
+            </ul>
+        `,
+        1: `
+            <div class="unit-header fade-in">
+                <h1>الوحدة الأولى: حالات المادة</h1>
+                <p>تشمل الدروس: خصائص الموائع، مبدأ أرخميدس، قوانين الغازات</p>
+            </div>
+
+            <div class="lesson-card">
+                <h3 class="lesson-title">الدرس الأول: خصائص الموائع (الضغط)</h3>
+                <div class="definition">
+                    <strong>الضغط:</strong> يساوي القوة مقسومة على مساحة السطح.<br>
+                    الرمز: $P$ | الوحدة: $N/m^2$ (باسكال).
+                </div>
+                <div class="law-box">$$ P = \\frac{F}{A} $$</div>
+                <div class="correction-note">ملاحظة: كلما زادت القوة زاد الضغط، وكلما قلت المساحة زاد الضغط.</div>
+
+                <!-- المثال 1 -->
+                <div class="handwritten-example">
+                    <strong>مثال 1:</strong> يجلس طفل وزنه $364 N$ على كرسي ثلاثي الأرجل بحيث تلامس قواعد الكرسي الأرض على مساحة $19.3 cm^2$. فما هو الضغط؟<br><br>
+                    <strong>الحل كما ورد:</strong><br>
+                    $F = 364 N$, $A = 19.3$<br>
+                    $$ P = \\frac{364}{19.3} = 18.8 \\, N/cm^2 $$
+                    <span class="correction-note">(ملاحظة: الناتج تقريبي كما في المصدر)</span>
+                </div>
+
+                <!-- المثال 2 المحذوف سابقاً -->
+                <div class="handwritten-example">
+                    <strong>مثال 2:</strong> إذا كان الضغط الجوي على سطح البحر $1 N/m^2$، فما مقدار القوة التي يؤثر بها الهواء على سطح مستوي مساحته $75 m^2$؟<br><br>
+                    <strong>الحل:</strong><br>
+                    $P = 1$, $A = 75$<br>
+                    $$ P = \\frac{F}{A} \\rightarrow 1 = \\frac{F}{75} \\rightarrow F = 75 N $$
+                </div>
+
+                <div class="definition">
+                    <strong>قوة التماسك:</strong> هي قوة تجاذب كهرومغناطيسية تربط بين جزيئات المادة الواحدة.<br>
+                    <small>(ملاحظة: كان هناك تعريف مشطوب وتم تصحيحه لهذا التعريف).</small>
+                </div>
+            </div>
+
+            <div class="lesson-card">
+                <h3 class="lesson-title">الدرس الثاني: مبدأ أرخميدس</h3>
+                <div class="definition">
+                    ينص على: الجسم المغمور في سائل تؤثر عليه قوة عمودية إلى الأعلى تساوي وزن الماء المزاح.
+                </div>
+                <ul>
+                    <li>كثافة الجسم > كثافة السائل $\leftarrow$ يغطس.</li>
+                    <li>كثافة الجسم < كثافة السائل $\leftarrow$ يطفو.</li>
+                    <li>كثافة الجسم = كثافة السائل $\leftarrow$ يعلق.</li>
+                </ul>
+                <div class="law-box">
+                    $$ F = \\rho \\cdot V \\cdot g $$
+                    ($\\rho$: الكثافة، $V$: الحجم، $g=9.8$: تسارع الجاذبية)
+                </div>
+
+                <!-- المثال 3 المحذوف سابقاً -->
+                <div class="handwritten-example">
+                    <strong>مثال:</strong> يطفو سباح وزنه $610 N$ وكثافة الماء $10^3 kg/m^3$. ما حجم جزء الجسم في الماء؟<br><br>
+                    <strong>الحل:</strong><br>
+                    $$ V = \\frac{F}{\\rho \\cdot g} = \\frac{610}{10^3 \\times 9.8} = 0.06 \\, m^3 $$
+                </div>
+            </div>
+
+            <div class="lesson-card">
+                <h3 class="lesson-title">الدرس الثالث والرابع: قوانين الغازات</h3>
+                <div class="law-box">
+                    1. القانون العام: $$ \\frac{P_1 V_1}{T_1} = \\frac{P_2 V_2}{T_2} $$<br>
+                    2. قانون شارل: $$ \\frac{V_1}{T_1} = \\frac{V_2}{T_2} $$<br>
+                    3. الغاز المثالي: $$ P \\cdot V = n \\cdot R \\cdot T $$
+                </div>
+
+                <!-- المثال 4 المحذوف سابقاً (الأرجون) -->
+                <div class="handwritten-example">
+                    <strong>مثال 1:</strong> عينة غاز أرجون حجمها $20 m^3$، حرارتها $273 K$، ضغطها $101.3 N/m^2$، عدد المولات $1 mol$. أوجد الثابت $R$.<br><br>
+                    <strong>الحل:</strong><br>
+                    $$ R = \\frac{P \\cdot V}{n \\cdot T} = \\frac{101.3 \\times 20}{1 \\times 273} = 7.92 $$
+                </div>
+                
+                <div class="definition">
+                    تحويل الحرارة: $C = K - 273$ والعكس $K = C + 273$.<br>
+                    مثال: $300 - 273 = 27 C$.
+                </div>
+
+                <!-- المثال 5 المحذوف سابقاً (بويل) -->
+                <div class="handwritten-example">
+                    <strong>مثال (قانون بويل):</strong> غاز حجمه $70 m^3$ عند ضغط $100$ باسكال، ما حجمه عند ضغط $200$؟<br><br>
+                    <strong>الحل:</strong><br>
+                    $$ P_1 V_1 = P_2 V_2 \\rightarrow 100 \\times 70 = 200 \\times V_2 $$
+                    $$ V_2 = \\frac{7000}{200} = 35 \\, m^3 $$
+                    <span class="correction-note">(تم شطب الرقم 40 وتصحيحه إلى 35 في الملاحظات الأصلية).</span>
+                </div>
+            </div>
+        `,
+        2: `
+            <div class="unit-header fade-in">
+                <h1>الوحدة الثانية: الاهتزازات والموجات</h1>
+            </div>
+
+            <div class="lesson-card">
+                <h3 class="lesson-title">الاهتزاز وقانون هوك</h3>
+                <div class="definition">
+                    <strong>الحركة الدورانية:</strong> حركة تكون دورة منتظمة (مثل البندول).<br>
+                    <strong>الزمن الدوري ($T$):</strong> الزمن اللازم لإكمال دورة كاملة.<br>
+                    <strong>سعة الاهتزاز:</strong> أقصى مسافة يتحركها الجسم عن موضع اتزانه.
+                </div>
+                <div class="law-box">$$ F = k \\cdot x $$ (قانون هوك)</div>
+
+                <!-- المثال 6 (النابض 1) -->
+                <div class="handwritten-example">
+                    <strong>مثال 1:</strong> ما مقدار الاستطالة لجسم وزنه $18 N$ وثابت النابض $5$؟<br><br>
+                    <strong>الحل:</strong><br>
+                    $$ x = \\frac{F}{k} = \\frac{18}{5} = 3.6 \\, m $$
+                </div>
+
+                <!-- المثال 7 (النابض 2) -->
+                <div class="handwritten-example">
+                    <strong>مثال 2:</strong> استطال نابض $12 cm$ بوزن $3.2 N$. ما ثابت النابض؟<br><br>
+                    <strong>الحل:</strong><br>
+                    (تم استخدام 12 مباشرة دون تحويل في الحل المكتوب)<br>
+                    $$ k = \\frac{F}{x} = \\frac{3.2}{12} = 0.26 $$
+                </div>
+            </div>
+
+            <div class="lesson-card">
+                <h3 class="lesson-title">سلوك وقوانين الموجات</h3>
+                <div class="definition">
+                    <strong>1. الانعكاس:</strong> ارتداد الموجة عند وصولها لحد الوسط.<br>
+                    <strong>2. الموجة المنكسرة:</strong> تمر عبر حد الوسط (تنفذ) كلياً أو جزئياً.<br>
+                    <strong>3. الموجة الساقطة:</strong> هي التي تصطدم بالحد الفاصل.
+                </div>
+                <div class="law-box">
+                    التردد: $f = 1/T$<br>
+                    السرعة: $v = \\lambda \\cdot f$
+                </div>
+
+                <!-- المثال 8 (الموجات 1) -->
+                <div class="handwritten-example">
+                    <strong>مثال 1:</strong> تردد $6 Hz$ وسرعة $15 m/s$. ما الطول الموجي؟<br><br>
+                    <strong>الحل:</strong><br>
+                    $$ \\lambda = \\frac{v}{f} = \\frac{15}{6} = 2.5 \\, cm $$
+                    <span class="correction-note">(الوحدة مكتوبة cm في الملاحظات رغم أن السرعة بالمتر).</span>
+                </div>
+
+                <!-- المثال 9 (الموجات 2) -->
+                <div class="handwritten-example">
+                    <strong>مثال 2:</strong> خمس نبضات كل $0.1 s$. ما التردد؟<br><br>
+                    <strong>الحل:</strong><br>
+                    $$ f = \\frac{5}{0.1} = 50 \\, Hz $$
+                </div>
+            </div>
+        `,
+        3: `
+            <div class="unit-header fade-in">
+                <h1>الوحدة الثالثة: الصوت</h1>
+            </div>
+
+            <div class="lesson-card">
+                <h3 class="lesson-title">خصائص الصوت</h3>
+                <div class="definition">
+                    <strong>تعريف الصوت:</strong> تغير في الضغط ينتقل خلال مادة على شكل موجة.<br>
+                    <strong>الصدى:</strong> موجة الصوت المنعكسة عن الأجسام عند رجوعها لمصدرها.
+                </div>
+                <div class="definition">
+                    ملاحظات:<br>
+                    - سرعة الصوت في الصلب > السائل > الغاز.
+                </div>
+                
+                <!-- مثال الصوت المحذوف -->
+                <div class="handwritten-example">
+                    <strong>مثال:</strong> موجة ترددها $228 Hz$ وطولها الموجي $0.655 m$. ما السرعة؟<br><br>
+                    <strong>الحل:</strong><br>
+                    $$ v = \\lambda \\times f = 0.655 \\times 228 = 149.3 \\, m/s $$
+                </div>
+            </div>
+        `,
+        4: `
+            <div class="unit-header fade-in">
+                <h1>الوحدة الرابعة: الضوء (الخصائص)</h1>
+            </div>
+
+            <div class="lesson-card">
+                <h3 class="lesson-title">طبيعة الضوء</h3>
+                <div class="definition">
+                    - يسير في خطوط مستقيمة (دليل: ضوء الشمس عبر نافذة).<br>
+                    - يتغير اتجاهه إذا اعترضه حاجز.
+                </div>
+                <div class="definition">
+                    <strong>مصادر الضوء:</strong> طبيعية (شمس)، صناعية (ليزر).<br>
+                    <strong>الأجسام:</strong><br>
+                    1. مضيئة (تبعث ضوء بذاتها كالشمس).<br>
+                    2. مستضيئة (تحتاج جسم لإضاءتها كالقمر).
+                </div>
+                <div class="definition">
+                    <strong>أنواع الأوساط:</strong><br>
+                    1. شفاف (زجاج).<br>
+                    2. غير شفاف/معتم (خشب).<br>
+                    3. شبه شفاف (تظليل سيارة).
+                </div>
+                <div class="definition" style="background: #fff3e0; border-color: #ffb74d;">
+                    <strong>السنة الضوئية:</strong> هي المسافة التي يقطعها الضوء خلال سنة كاملة.
+                </div>
+            </div>
+
+            <div class="lesson-card">
+                <h3 class="lesson-title">التدفق والاستضاءة</h3>
+                <div class="law-box">
+                    التدفق الضوئي ($P$): لومن ($lm$).<br>
+                    الاستضاءة ($E$): لوكس ($lx$).<br>
+                    قانون: $$ E = \\frac{P}{4 \\pi r^2} $$
+                </div>
+
+                <!-- مثال الاستضاءة -->
+                <div class="handwritten-example">
+                    <strong>مثال:</strong> تدفق $1750 lm$ على بعد $2.5 m$. احسب الاستضاءة.<br><br>
+                    <strong>الحل:</strong><br>
+                    $$ E = \\frac{1750}{4 \\times 3.14 \\times (2.5)^2} = 22.29 \\, lx $$
+                </div>
+            </div>
+        `,
+        5: `
+            <div class="unit-header fade-in">
+                <h1>الوحدة الخامسة: الانعكاس والمرايا</h1>
+            </div>
+
+            <div class="lesson-card">
+                <h3 class="lesson-title">المرايا</h3>
+                <div class="definition">
+                    <strong>المرآة المستوية:</strong> سطح مستو أملس ينعكس عنه الضوء بانتظام.<br>
+                    <strong>المرايا الكروية:</strong><br>
+                    1. مقعرة (حواف نحو المشاهد).<br>
+                    2. محدبة (حواف بعيداً عن المشاهد).
+                </div>
+                <div class="law-box">
+                    زاوية الانعكاس ($\\theta_r$) = زاوية السقوط ($\\theta_i$).
+                </div>
+            </div>
+        `,
+        6: `
+            <div class="unit-header fade-in">
+                <h1>الوحدة السادسة: الانكسار والعدسات</h1>
+            </div>
+
+            <div class="lesson-card">
+                <h3 class="lesson-title">قانون سنل والانكسار</h3>
+                <div class="law-box">
+                    $$ n_1 \\sin \\theta_1 = n_2 \\sin \\theta_2 $$<br>
+                    $$ n = \\frac{c}{v} $$
+                </div>
+
+                <!-- مثال الانكسار 1 (الرقم الكبير) -->
+                <div class="handwritten-example">
+                    <strong>مثال 1:</strong> أوجد معامل الانكسار لوسط سرعته $75 m/s$.<br><br>
+                    <strong>الحل:</strong><br>
+                    $c = 3 \\times 10^8$<br>
+                    $$ n = \\frac{3 \\times 10^8}{75} = 4,000,000 $$
+                </div>
+
+                <!-- مثال الانكسار 2 (الزاوية) -->
+                <div class="handwritten-example">
+                    <strong>مثال 2:</strong> زاوية سقوط $30$، وزاوية انكسار (قيمتها أو جيبها) $0.3$.<br><br>
+                    <strong>الحل:</strong> (بفرض $n_1=1$ للهواء)<br>
+                    $$ 1 \\times \\sin 30 = n_2 \\times 0.3 $$
+                    $$ 0.5 = n_2 \\times 0.3 \\rightarrow n_2 = \\frac{0.5}{0.3} = 1.6 $$
+                </div>
+
+                <div class="definition">
+                    <strong>الانعكاس الكلي الداخلي:</strong> انعكاس الضوء بصورة كاملة للوسط الذي معامل انكساره أكبر.<br>
+                    <strong>عيوب النظر:</strong><br>
+                    - طول النظر: علاجه عدسة محدبة.<br>
+                    - قصر النظر: علاجه عدسة مقعرة.
+                </div>
+
+                <div class="handwritten-example" style="border-color: #ff6f00;">
+                    <strong>ملاحظات هامة في آخر صفحة [24]:</strong><br>
+                    <ul>
+                        <li>(سؤال): الاستضاءة على مساحة $m$ لأسفل مصباح تدفقه الضوئي $405 lm$ هي $2.015 lx$.</li>
+                        <li><strong>المرآة المستوية:</strong> هي عبارة عن سطح مستو أملس ينعكس عنه الضوء انعكاساً منتظماً.</li>
+                        <li><strong>الجسم:</strong> هو مصدر الأشعة التي ستعكس عن سطح المرآة.</li>
+                        <li><strong>الموائع:</strong> مواد تتدفق وليس لها شكل محدد.</li>
+                        <li>طاقة الوضع المرونية: $PE = \\frac{1}{2} k x^2$.</li>
+                    </ul>
+                </div>
+            </div>
+        `
+    };
+
+    // أسئلة الاختبار
+    const quizData = [
+        { q: "الضغط يساوي القوة مقسومة على ......", options: ["الحجم", "الكثافة", "مساحة السطح"], a: 2 },
+        { q: "في مثال الطفل والكرسي، إذا كانت المساحة 19.3 والقوة 364، فالضغط يساوي تقريباً:", options: ["18.8", "25.5", "10.2"], a: 0 },
+        { q: "قوة تجاذب كهرومغناطيسية تربط بين جزيئات المادة الواحدة هي:", options: ["قوة التلاصق", "قوة التماسك", "قوة الطفو"], a: 1 },
+        { q: "حسب مبدأ أرخميدس، إذا تساوت كثافة الجسم مع كثافة السائل فإنه:", options: ["يغوص", "يطفو", "يعلق في المنتصف"], a: 2 },
+        { q: "في قانون الغازات، العلاقة بين الضغط والحجم عند ثبوت الحرارة (قانون بويل) هي:", options: ["طردية", "عكسية ($P_1 V_1 = P_2 V_2$)", "لا توجد علاقة"], a: 1 },
+        { q: "ناتج مسألة الغاز (الحجم 70 والضغط 100 أصبح الضغط 200) هو:", options: ["40", "35", "140"], a: 1 },
+        { q: "في مسألة النابض، إذا كان الوزن 18N والثابت 5، الاستطالة تساوي:", options: ["3.6 m", "0.26 m", "90 m"], a: 0 },
+        { q: "الموجة التي تصطدم بالحد الفاصل تسمى:", options: ["الموجة المنكسرة", "الموجة المنعكسة", "الموجة الساقطة"], a: 2 },
+        { q: "سرعة الصوت تكون أكبر ما يمكن في:", options: ["الغازات", "السوائل", "المواد الصلبة"], a: 2 },
+        { q: "الوسط الذي يسمح بمرور بعض الضوء وينعكس البعض الآخر (مثل تظليل السيارة) هو:", options: ["شفاف", "شبه شفاف", "معتم"], a: 1 },
+        { q: "الجسم الذي يبعث الضوء من ذاته (كالشمس) يسمى:", options: ["مستضيء", "مضيء", "عاجز"], a: 1 },
+        { q: "في مثال الاستضاءة (التدفق 1750 والبعد 2.5)، الناتج كان:", options: ["22.29 lx", "150 lx", "1750 lx"], a: 0 },
+        { q: "علاج طول النظر يكون باستخدام عدسة:", options: ["مقعرة", "محدبة", "مستوية"], a: 1 },
+        { q: "في المثال الغريب لقانون سنل، إذا كانت سرعة الوسط 75، معامل الانكسار يساوي:", options: ["1.5", "4,000,000", "300"], a: 1 },
+        { q: "(صح/خطأ) الموائع هي مواد تتدفق وليس لها شكل محدد.", options: ["صح", "خطأ"], a: 0 }
+    ];
+
+    // الوظائف البرمجية
+    function showUnit(unitId) {
+        const contentDiv = document.getElementById('content-area');
+        const btns = document.querySelectorAll('.nav-btn');
+        
+        btns.forEach(b => b.classList.remove('active'));
+        event.target.classList.add('active');
+
+        if (unitId === 'quiz') {
+            renderQuiz();
+        } else {
+            contentDiv.innerHTML = contentData[unitId];
+            MathJax.typesetPromise(); // إعادة تحميل المعادلات
+        }
+    }
+
+    function renderQuiz() {
+        const contentDiv = document.getElementById('content-area');
+        let html = `
+            <div class="unit-header fade-in" style="border-right-color: #ff6f00;">
+                <h1>الاختبار النهائي</h1>
+                <p>15 سؤالاً دقيقاً من الملاحظات والأمثلة المرفقة</p>
+            </div>
+            <div class="quiz-container">
+        `;
+
+        quizData.forEach((item, index) => {
+            html += `
+                <div class="question-box" id="q-box-${index}">
+                    <p><strong>س${index + 1}:</strong> ${item.q}</p>
+                    <div class="options">
+            `;
+            item.options.forEach((opt, optIndex) => {
+                html += `
+                    <label>
+                        <input type="radio" name="q${index}" value="${optIndex}">
+                        ${opt}
+                    </label>
+                `;
+            });
+            html += `</div></div>`;
+        });
+
+        html += `
+            <button class="btn-submit" onclick="gradeQuiz()">تصحيح الاختبار</button>
+            <div id="result-panel" class="result-panel"></div>
+            </div>
+        `;
+        contentDiv.innerHTML = html;
+        MathJax.typesetPromise();
+    }
+
+    function gradeQuiz() {
+        let score = 0;
+        quizData.forEach((item, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const box = document.getElementById(`q-box-${index}`);
+            
+            if (selected) {
+                if (parseInt(selected.value) === item.a) {
+                    score++;
+                    box.style.borderRight = "5px solid #00e676"; // أخضر
+                    box.style.background = "#e8f5e9";
+                } else {
+                    box.style.borderRight = "5px solid #ff1744"; // أحمر
+                    box.style.background = "#ffebee";
+                }
+            } else {
+                box.style.borderRight = "5px solid #ff1744";
+            }
+        });
+
+        const resultPanel = document.getElementById('result-panel');
+        resultPanel.style.display = 'block';
+        resultPanel.innerHTML = `النتيجة النهائية: ${score} من ${quizData.length}`;
+        resultPanel.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // تحميل صفحة المنهج عند البدء
+    window.onload = function() {
+        document.querySelector('.nav-btn').click();
+    };
+</script>
+
+</body>
+</html>
